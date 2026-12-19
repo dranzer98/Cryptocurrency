@@ -1,0 +1,48 @@
+# Conservative built-in policy for Cryptocurrency.
+# Built-in rules only. No baseline, packs, or plugins.
+# required-tests is omitted: this tree has no test files, so that rule
+# would fail the current sources for existing debt.
+# Python (.py) is import-analyzed. CSV and Markdown are not.
+version: 1
+
+rules:
+  # The only analyzed source is the root prediction script.
+  # Current predict.py has no local imports.
+  architecture-boundaries:
+    severity: error
+    options:
+      layers:
+        - name: prediction
+          paths:
+            - "predict.py"
+          mayImport:
+            - prediction
+
+  no-circular-dependencies:
+    severity: error
+    options:
+      ignoreTypeOnly: true
+
+  # Current script imports numpy, matplotlib, pandas, and sklearn.
+  # These packages are not imported today. Literal names also match subpaths.
+  no-forbidden-imports:
+    severity: error
+    options:
+      forbidden:
+        - requests
+        - urllib3
+        - aiohttp
+        - flask
+        - django
+        - tensorflow
+        - torch
+        - keras
+
+  # Warn when the training dataset or Git attributes file changes.
+  # Warning severity keeps existing files from failing a check.
+  protected-paths:
+    severity: warning
+    options:
+      paths:
+        - ML_proj_dataset.csv
+        - .gitattributes
