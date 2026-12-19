@@ -2,11 +2,8 @@
 # with --base origin/master: after the tip moves the range is empty and the
 # check can exit 0 without evaluating the merged commits.
 #
-# origin/master has no .axiomlet.yml yet. --base loads policy from the base
-# ref, so this introducing pull request previews candidate policy with
-# policy-ref HEAD. After this policy lands on master, a later pull request
-# should remove policy-ref so later pull requests load trusted base-branch
-# policy.
+# Policy is loaded from the pull request base ref. Do not set policy-ref
+# HEAD now that .axiomlet.yml is on master.
 #
 # This repository uses SHA-1 object IDs.
 
@@ -34,4 +31,3 @@ jobs:
         with:
           version: "0.4.3"
           base: origin/${{ github.event.pull_request.base.ref }}
-          policy-ref: HEAD
